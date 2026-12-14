@@ -1,0 +1,698 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#641c32">
+<meta name="description" content="Al-Maleehah Islamic Academy official website and school portal.">
+<title>Al-Maleehah Islamic Academy</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --wine:#641c32;
+  --deep:#35101e;
+  --gold:#c49a52;
+  --cream:#fbf6ed;
+  --white:#fff;
+  --ink:#30262b;
+  --muted:#796e73;
+  --line:#eadfda;
+  --shadow:0 12px 35px rgba(53,16,30,.09);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;color:var(--ink);background:#fff;line-height:1.65}
+button,input,select,textarea{font:inherit}
+button,a{cursor:pointer}
+a{text-decoration:none;color:inherit}
+.container{width:min(1160px,92%);margin:auto}
+.hidden{display:none!important}
+.topbar{background:var(--deep);color:#f4e8d8;padding:9px 0;font-size:12px}
+.topbar .container{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.nav-wrap{position:sticky;top:0;z-index:30;background:white;box-shadow:0 3px 15px #0000000c}
+nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:47px;height:47px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;background:var(--cream);font-family:'Amiri';font-size:27px;color:var(--wine)}
+.brand-name{font-size:14px;font-weight:800;color:var(--wine);line-height:1.3}
+.brand-name small{display:block;font-size:9px;letter-spacing:2px;color:var(--gold);margin-top:4px}
+.nav-links{display:flex;gap:20px;align-items:center;font-size:12px;font-weight:700}
+.nav-links a:hover{color:var(--gold)}
+.nav-actions{display:flex;gap:8px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border:0;border-radius:6px;background:var(--wine);color:white;font-size:12px;font-weight:800;transition:.2s}
+.btn:hover{transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:#2c1720}
+.btn-outline{background:transparent;border:1px solid var(--wine);color:var(--wine)}
+.btn-small{padding:8px 12px;font-size:11px}
+.menu-btn{display:none;background:var(--wine);color:white;border:0;padding:9px 12px;border-radius:6px}
+.hero{background:linear-gradient(115deg,#35101e,#641c32 65%,#7b344a);color:white;padding:95px 0;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:420px;height:420px;border:1px solid #c49a5250;border-radius:50%;right:-110px;top:-150px;box-shadow:0 0 0 35px #c49a5209,0 0 0 75px #c49a5209}
+.hero-content{max-width:760px;position:relative}
+.arabic{font-family:'Amiri';font-size:32px;color:#e4c58b}
+.eyebrow{font-size:11px;letter-spacing:3px;font-weight:800;color:var(--gold);text-transform:uppercase}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(38px,6vw,66px);line-height:1.12;margin:17px 0}
+.hero h1 span{color:#e4c58b}
+.hero p{max-width:650px;color:#f1e4e7;font-size:15px}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:27px}
+.section{padding:75px 0}
+.cream{background:var(--cream)}
+.section-heading{text-align:center;max-width:700px;margin:0 auto 38px}
+.section-heading h2{font-family:'Playfair Display';font-size:clamp(29px,4vw,42px);color:var(--wine);line-height:1.2;margin:9px 0}
+.section-heading p{color:var(--muted);font-size:14px}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;align-items:center}
+.art{min-height:340px;border:1px solid var(--line);border-radius:12px;background:linear-gradient(145deg,#f3e8d8,#fffaf3);display:grid;place-items:center;text-align:center;position:relative;overflow:hidden}
+.art:before{content:"";position:absolute;width:220px;height:220px;border:1px solid #c49a5270;transform:rotate(45deg)}
+.art-inner{position:relative;color:var(--wine)}
+.art-inner strong{font-family:'Amiri';font-size:72px;display:block}
+.art-inner span{font-family:'Playfair Display';font-size:18px}
+.about-copy h2{font-family:'Playfair Display';font-size:36px;color:var(--wine);line-height:1.2;margin:12px 0}
+.about-copy p{color:var(--muted);font-size:14px;margin-bottom:13px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:white;border:1px solid var(--line);padding:25px;border-radius:10px;transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card-icon{width:49px;height:49px;border-radius:50%;display:grid;place-items:center;background:var(--cream);color:var(--wine);font-family:'Amiri';font-size:25px;margin-bottom:15px}
+.card h3{font-family:'Playfair Display';color:var(--wine);font-size:20px;margin-bottom:7px}
+.card p{font-size:13px;color:var(--muted)}
+.proprietor{background:var(--deep);color:white}
+.proprietor-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center}
+.proprietor-art{height:260px;border:1px solid #c49a5260;border-radius:12px;background:linear-gradient(145deg,#641c32,#35101e);display:grid;place-items:center;font-family:'Amiri';font-size:100px;color:#e4c58b}
+.proprietor h2{font-family:'Playfair Display';font-size:35px;color:#e4c58b;margin:8px 0}
+.proprietor p{font-size:14px;color:#eadde0}
+.cta{background:linear-gradient(110deg,#641c32,#35101e);padding:38px;border-radius:12px;color:white;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.cta h2{font-family:'Playfair Display';font-size:32px;line-height:1.2;margin:8px 0}
+.cta p{color:#eadde0;font-size:13px}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:25px}
+.contact-card{border:1px solid var(--line);border-radius:10px;padding:26px}
+.contact-card h3{font-family:'Playfair Display';font-size:23px;color:var(--wine);margin-bottom:12px}
+.contact-line{padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}
+.contact-line strong{display:block;color:var(--wine)}
+footer{background:#260b15;color:#eadde0;text-align:center;padding:35px 0;font-size:12px}
+footer strong{color:#e4c58b}
+.whatsapp{position:fixed;bottom:18px;right:18px;background:#218c54;color:white;border-radius:35px;padding:12px 17px;font-weight:800;font-size:12px;z-index:20;box-shadow:var(--shadow)}
+
+/* PORTAL */
+.portal-page{min-height:100vh;background:#f7f3ef}
+.portal-header{background:var(--deep);color:white;padding:17px 0}
+.portal-header .container{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.portal-brand{display:flex;align-items:center;gap:10px}
+.portal-brand .logo{background:#fff}
+.portal-brand strong{display:block;font-family:'Playfair Display';font-size:17px}
+.portal-brand small{color:#e4c58b;font-size:10px;letter-spacing:1px}
+.portal-main{padding:40px 0}
+.login-box{max-width:460px;margin:35px auto;background:white;border:1px solid var(--line);border-radius:13px;padding:30px;box-shadow:var(--shadow)}
+.login-box h2{font-family:'Playfair Display';color:var(--wine);font-size:29px;margin:8px 0}
+.login-box p{font-size:13px;color:var(--muted);margin-bottom:20px}
+.field{margin:13px 0}
+.field label{display:block;font-size:12px;font-weight:800;color:var(--wine);margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);padding:12px;border-radius:6px;background:white;outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--gold)}
+.full{width:100%}
+.demo-note{background:var(--cream);border:1px solid var(--line);padding:13px;border-radius:7px;font-size:11px;color:var(--muted);margin:16px 0}
+.demo-note strong{color:var(--wine)}
+.error{color:#a22235;font-size:12px;margin-top:10px}
+.dashboard{display:grid;grid-template-columns:235px 1fr;gap:23px}
+.sidebar{background:var(--deep);border-radius:10px;color:white;padding:20px;height:max-content}
+.sidebar h3{font-family:'Playfair Display';font-size:19px;color:#e4c58b;margin-bottom:15px}
+.side-link{display:block;width:100%;border:0;background:transparent;color:#f3e8e9;text-align:left;padding:11px 9px;border-radius:5px;font-size:12px;margin:3px 0}
+.side-link:hover,.side-link.active{background:#ffffff1c;color:#e4c58b}
+.dash-content{min-width:0}
+.dash-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.dash-top h2{font-family:'Playfair Display';color:var(--wine);font-size:29px}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}
+.stat{background:white;border:1px solid var(--line);border-radius:9px;padding:18px}
+.stat small{color:var(--muted);font-size:11px}
+.stat strong{display:block;color:var(--wine);font-size:27px;margin-top:5px}
+.panel{background:white;border:1px solid var(--line);border-radius:9px;padding:21px;margin-bottom:18px}
+.panel h3{font-family:'Playfair Display';color:var(--wine);font-size:21px;margin-bottom:13px}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:12px;min-width:500px}
+th,td{padding:12px;text-align:left;border-bottom:1px solid var(--line)}
+th{color:var(--wine);background:var(--cream)}
+.empty{color:var(--muted);font-size:13px;padding:15px 0}
+.badge{display:inline-block;padding:4px 8px;border-radius:20px;background:#f5ead5;color:#79551c;font-size:10px;font-weight:800}
+.announcement{padding:13px 0;border-bottom:1px solid var(--line)}
+.announcement strong{display:block;color:var(--wine);font-size:13px}
+.announcement p{font-size:12px;color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.notice{background:#fff6e5;border:1px solid #ead8b3;color:#70511f;padding:12px;border-radius:7px;font-size:12px;margin-bottom:16px}
+footer a{text-decoration:underline;color:#e4c58b}
+
+@media(max-width:850px){
+ .nav-links{display:none;position:absolute;top:78px;left:0;right:0;background:white;padding:20px 5%;box-shadow:var(--shadow);flex-direction:column;align-items:flex-start}
+ .nav-links.open{display:flex}
+ .menu-btn{display:block}
+ .about-grid,.proprietor-grid,.contact-grid{grid-template-columns:1fr}
+ .cards{grid-template-columns:1fr 1fr}
+ .dashboard{grid-template-columns:1fr}
+ .sidebar{display:flex;flex-wrap:wrap;gap:5px}
+ .sidebar h3{width:100%}
+ .side-link{width:auto}
+}
+@media(max-width:560px){
+ .topbar .container{justify-content:center;text-align:center}
+ .brand-name{font-size:11px}
+ .hero{padding:68px 0}
+ .section{padding:55px 0}
+ .cards{grid-template-columns:1fr}
+ .cta{padding:25px;display:block}
+ .cta .btn{margin-top:18px}
+ .stat-grid{grid-template-columns:1fr 1fr}
+ .login-box{padding:22px}
+ .portal-main{padding:20px 0}
+ .form-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PUBLIC WEBSITE -->
+<div id="publicSite">
+  <div class="topbar">
+    <div class="container">
+      <span>📍 Al-Maleehah Islamic Academy</span>
+      <span>☎ 0706 460 0790</span>
+    </div>
+  </div>
+
+  <div class="nav-wrap">
+    <nav class="container">
+      <a href="#home" class="brand">
+        <div class="logo">م</div>
+        <div class="brand-name">AL-MALEEHAH ISLAMIC ACADEMY
+          <small>KNOWLEDGE • FAITH • CHARACTER</small>
+        </div>
+      </a>
+      <div class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#programmes">Programmes</a>
+        <a href="#proprietor">Leadership</a>
+        <a href="#admissions">Admissions</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-small" onclick="showPortal()">Student Portal</button>
+        <button class="menu-btn" onclick="toggleMenu()">☰</button>
+      </div>
+    </nav>
+  </div>
+
+  <header class="hero" id="home">
+    <div class="container">
+      <div class="hero-content">
+        <div class="arabic">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <div class="eyebrow">WELCOME TO AL-MALEEHAH ISLAMIC ACADEMY</div>
+        <h1>Nurturing Future Leaders Through <span>Islamic Knowledge</span> and Qur’an Memorization</h1>
+        <p>A place where knowledge meets faith, character is nurtured, and young minds are guided by the light of the Qur’an and authentic Islamic teachings.</p>
+        <div class="hero-actions">
+          <a href="#programmes" class="btn btn-gold">EXPLORE OUR PROGRAMMES</a>
+          <a href="#admissions" class="btn btn-outline" style="color:white;border-color:white">ADMISSION ENQUIRY</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="about">
+    <div class="container about-grid">
+      <div class="art">
+        <div class="art-inner">
+          <strong>اقْرَأْ</strong>
+          <span>AL-MALEEHAH<br>ISLAMIC ACADEMY</span>
+        </div>
+      </div>
+      <div class="about-copy">
+        <div class="eyebrow">WHO WE ARE</div>
+        <h2>Building Knowledge. Strengthening Faith.</h2>
+        <p>Al-Maleehah Islamic Academy is committed to providing quality Islamic education in an environment that promotes Qur’anic learning, discipline, spiritual growth and good character.</p>
+        <p>Our aim is to nurture knowledgeable, confident and responsible Muslims who contribute positively to their families and society.</p>
+        <a href="#contact" class="btn">CONTACT THE SCHOOL</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cream" id="programmes">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">OUR ACADEMIC PROGRAMMES</div>
+        <h2>Learning for Knowledge and Character</h2>
+        <p>Our programmes focus on Islamic knowledge, Qur’anic education and personal development.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <div class="card-icon">القرآن</div>
+          <h3>Qur’an Memorization</h3>
+          <p>Structured Qur’an memorization, revision, recitation and correction.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">علم</div>
+          <h3>Islamiyyah Studies</h3>
+          <p>Foundational Islamic knowledge, worship, beliefs and Islamic manners.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">عربي</div>
+          <h3>Arabic Studies</h3>
+          <p>Arabic reading, writing, grammar and language development.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">حديث</div>
+          <h3>Hadith & Sunnah</h3>
+          <p>Learning the teachings and guidance of Prophet Muhammad (SAW).</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">تجويد</div>
+          <h3>Tajweed</h3>
+          <p>Learning the rules and proper pronunciation of Qur’anic recitation.</p>
+        </article>
+        <article class="card">
+          <div class="card-icon">أدب</div>
+          <h3>Moral Development</h3>
+          <p>Promoting respect, honesty, discipline, responsibility and good conduct.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section proprietor" id="proprietor">
+    <div class="container proprietor-grid">
+      <div class="proprietor-art">م</div>
+      <div>
+        <div class="eyebrow">LEADERSHIP & VISION</div>
+        <h2>School Leadership</h2>
+        <p>Al-Maleehah Islamic Academy is committed to meaningful Islamic education, Qur’anic learning and the development of responsible individuals. Our vision is to raise a generation grounded in knowledge, faith, discipline and excellent character.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="admissions">
+    <div class="container">
+      <div class="cta">
+        <div>
+          <div class="eyebrow">ADMISSIONS</div>
+          <h2>Begin a Journey of Knowledge and Faith.</h2>
+          <p>Contact the academy to enquire about admission into our Islamiyyah and Tahfiz programmes.</p>
+        </div>
+        <a class="btn btn-gold" target="_blank" rel="noopener" href="https://wa.me/2347064600790?text=Assalamu%20Alaikum.%20I%20would%20like%20to%20enquire%20about%20admission.">ENQUIRE ON WHATSAPP ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cream" id="contact">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">GET IN TOUCH</div>
+        <h2>Contact Our Academy</h2>
+        <p>We welcome your enquiries.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3>Contact Information</h3>
+          <div class="contact-line"><strong>School</strong>Al-Maleehah Islamic Academy</div>
+          <div class="contact-line"><strong>Phone</strong>0706 460 0790</div>
+          <div class="contact-line"><strong>WhatsApp</strong>0706 460 0790</div>
+          <div class="contact-line"><strong>Programmes</strong>Islamiyyah and Tahfiz</div>
+          <a href="https://wa.me/2347064600790" target="_blank" rel="noopener" class="btn btn-gold" style="margin-top:15px">CHAT ON WHATSAPP</a>
+        </div>
+        <div class="contact-card">
+          <h3>Our Commitment</h3>
+          <p style="font-size:14px;color:var(--muted)">We strive to provide an atmosphere where learners grow in Islamic knowledge, strengthen their relationship with the Qur’an and develop excellent character.</p>
+          <div style="margin-top:20px;color:var(--wine);font-family:'Amiri';font-size:27px">رَبِّ زِدْنِي عِلْمًا</div>
+          <p style="font-size:12px;color:var(--muted)">My Lord, increase me in knowledge.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">
+      <strong style="font-family:'Playfair Display';font-size:22px">AL-MALEEHAH ISLAMIC ACADEMY</strong>
+      <p>Knowledge • Faith • Character</p>
+      <p style="margin-top:12px">Phone & WhatsApp: 0706 460 0790</p>
+      <p style="margin-top:17px;color:#b9a8ad">© <span id="year"></span> Al-Maleehah Islamic Academy. All Rights Reserved.</p>
+    </div>
+  </footer>
+  <a class="whatsapp" href="https://wa.me/2347064600790" target="_blank" rel="noopener">☏ WhatsApp</a>
+</div>
+
+<!-- PORTAL -->
+<div id="portalSite" class="portal-page hidden">
+  <header class="portal-header">
+    <div class="container">
+      <div class="portal-brand">
+        <div class="logo">م</div>
+        <div>
+          <strong>AL-MALEEHAH</strong>
+          <small>ISLAMIC ACADEMY PORTAL</small>
+        </div>
+      </div>
+      <button class="btn btn-gold btn-small" onclick="showWebsite()">Back to Website</button>
+    </div>
+  </header>
+
+  <main class="container portal-main">
+    <div id="loginScreen" class="login-box">
+      <div class="eyebrow">WELCOME BACK</div>
+      <h2>Portal Login</h2>
+      <p>Sign in to access your school portal.</p>
+
+      <div class="field">
+        <label for="username">USERNAME / ADMISSION NUMBER</label>
+        <input id="username" placeholder="Enter your username">
+      </div>
+      <div class="field">
+        <label for="password">PASSWORD</label>
+        <input id="password" type="password" placeholder="Enter your password">
+      </div>
+      <button class="btn full" onclick="login()">SIGN IN</button>
+      <div id="loginError" class="error"></div>
+
+      <div class="demo-note">
+        <strong>DEMO LOGIN ACCOUNTS</strong><br><br>
+        Administrator: <b>admin</b> / <b>admin123</b><br>
+        Teacher: <b>teacher</b> / <b>teacher123</b><br>
+        Student: <b>STU001</b> / <b>student123</b>
+      </div>
+      <p style="font-size:10px">Demonstration only. Do not enter real personal information or use these sample passwords for actual school accounts.</p>
+    </div>
+
+    <div id="dashboardScreen" class="hidden">
+      <div class="dash-top">
+        <div>
+          <div class="eyebrow">SCHOOL MANAGEMENT</div>
+          <h2 id="welcomeTitle">Welcome</h2>
+          <p id="welcomeSubtitle" style="font-size:12px;color:var(--muted)">Al-Maleehah Islamic Academy</p>
+        </div>
+        <button class="btn btn-outline btn-small" onclick="logout()">LOG OUT</button>
+      </div>
+      <div class="dashboard">
+        <aside class="sidebar">
+          <h3 id="sideTitle">Dashboard</h3>
+          <div id="sideMenu"></div>
+        </aside>
+        <section class="dash-content" id="dashContent"></section>
+      </div>
+    </div>
+  </main>
+</div>
+
+<script>
+document.getElementById("year").textContent=new Date().getFullYear();
+
+const DEMO_USERS={
+  admin:{password:"admin123",role:"Administrator",name:"School Administrator"},
+  teacher:{password:"teacher123",role:"Teacher",name:"Demo Teacher"},
+  STU001:{password:"student123",role:"Student",name:"Amina Yusuf",admission:"STU001",programme:"Islamiyyah",group:"Group A"}
+};
+
+let currentUser=null;
+let activePage="overview";
+
+function toggleMenu(){
+  document.getElementById("navLinks").classList.toggle("open");
+}
+
+function showPortal(){
+  document.getElementById("publicSite").classList.add("hidden");
+  document.getElementById("portalSite").classList.remove("hidden");
+  window.scrollTo(0,0);
+}
+
+function showWebsite(){
+  document.getElementById("portalSite").classList.add("hidden");
+  document.getElementById("publicSite").classList.remove("hidden");
+  window.scrollTo(0,0);
+}
+
+function login(){
+  const username=document.getElementById("username").value.trim();
+  const password=document.getElementById("password").value;
+  const account=DEMO_USERS[username];
+  if(!account||account.password!==password){
+    document.getElementById("loginError").textContent="Incorrect demo username or password.";
+    return;
+  }
+  currentUser={...account,username};
+  document.getElementById("loginError").textContent="";
+  document.getElementById("loginScreen").classList.add("hidden");
+  document.getElementById("dashboardScreen").classList.remove("hidden");
+  document.getElementById("welcomeTitle").textContent="Welcome, "+account.name;
+  document.getElementById("welcomeSubtitle").textContent=account.role+" Portal";
+  buildMenu();
+  openPage("overview");
+}
+
+function logout(){
+  currentUser=null;
+  document.getElementById("dashboardScreen").classList.add("hidden");
+  document.getElementById("loginScreen").classList.remove("hidden");
+  document.getElementById("username").value="";
+  document.getElementById("password").value="";
+  showPortal();
+}
+
+function getStudents(){
+  try{return JSON.parse(localStorage.getItem("alma_demo_students"))||[
+    {name:"Amina Yusuf",id:"STU001",programme:"Islamiyyah",group:"Group A"},
+    {name:"Abdullahi Musa",id:"STU002",programme:"Tahfiz",group:"Group B"},
+    {name:"Fatima Ibrahim",id:"STU003",programme:"Islamiyyah",group:"Group A"}
+  ]}catch(e){return []}
+}
+
+function saveStudents(data){
+  localStorage.setItem("alma_demo_students",JSON.stringify(data));
+}
+
+function getAnnouncements(){
+  try{return JSON.parse(localStorage.getItem("alma_demo_announcements"))||[
+    {title:"Welcome to the School Portal",message:"Welcome to the Al-Maleehah Islamic Academy demonstration portal."},
+    {title:"School Information",message:"Please contact the school for official announcements and updates."}
+  ]}catch(e){return []}
+}
+
+function saveAnnouncements(data){
+  localStorage.setItem("alma_demo_announcements",JSON.stringify(data));
+}
+
+function getAttendance(){
+  try{return JSON.parse(localStorage.getItem("alma_demo_attendance"))||[]}catch(e){return []}
+}
+
+function saveAttendance(data){
+  localStorage.setItem("alma_demo_attendance",JSON.stringify(data));
+}
+
+function buildMenu(){
+  const role=currentUser.role;
+  let links=[];
+  if(role==="Administrator"){
+    links=[
+      ["overview","⌂","Overview"],
+      ["students","♙","Manage Students"],
+      ["addstudent","＋","Register Student"],
+      ["attendance","✓","Attendance"],
+      ["announcements","▤","Announcements"]
+    ];
+  }else if(role==="Teacher"){
+    links=[
+      ["overview","⌂","Overview"],
+      ["students","♙","Student Directory"],
+      ["attendance","✓","Attendance"],
+      ["announcements","▤","Announcements"]
+    ];
+  }else{
+    links=[
+      ["overview","⌂","My Dashboard"],
+      ["profile","♙","My Profile"],
+      ["announcements","▤","Announcements"]
+    ];
+  }
+  document.getElementById("sideMenu").innerHTML=links.map(link=>
+    `<button class="side-link" id="menu-${link[0]}" onclick="openPage('${link[0]}')">${link[1]} &nbsp; ${link[2]}</button>`
+  ).join("");
+}
+
+function openPage(page){
+  activePage=page;
+  document.querySelectorAll(".side-link").forEach(x=>x.classList.remove("active"));
+  const selected=document.getElementById("menu-"+page);
+  if(selected)selected.classList.add("active");
+  const content=document.getElementById("dashContent");
+  if(page==="overview")content.innerHTML=overviewPage();
+  if(page==="students")content.innerHTML=studentsPage();
+  if(page==="addstudent")content.innerHTML=addStudentPage();
+  if(page==="attendance")content.innerHTML=attendancePage();
+  if(page==="announcements")content.innerHTML=announcementsPage();
+  if(page==="profile")content.innerHTML=profilePage();
+}
+
+function overviewPage(){
+  const students=getStudents();
+  const announcements=getAnnouncements();
+  const attendance=getAttendance();
+  if(currentUser.role==="Student"){
+    return `
+      <div class="stat-grid">
+        <div class="stat"><small>Programme</small><strong style="font-size:19px">${currentUser.programme}</strong></div>
+        <div class="stat"><small>Admission Number</small><strong style="font-size:19px">${currentUser.admission}</strong></div>
+      </div>
+      <div class="panel">
+        <h3>Welcome to Your Student Portal</h3>
+        <p style="font-size:13px;color:var(--muted)">Use this portal to view your school profile and important academy announcements.</p>
+      </div>
+      ${announcementList()}
+    `;
+  }
+  return `
+    <div class="stat-grid">
+      <div class="stat"><small>Registered Students</small><strong>${students.length}</strong></div>
+      <div class="stat"><small>Programmes</small><strong>2</strong></div>
+      <div class="stat"><small>Attendance Entries</small><strong>${attendance.length}</strong></div>
+    </div>
+    <div class="panel">
+      <h3>Welcome to the School Dashboard</h3>
+      <p style="font-size:13px;color:var(--muted)">Manage academy demonstration records, student information, attendance and announcements from this portal.</p>
+    </div>
+    ${announcementList()}
+  `;
+}
+
+function studentsPage(){
+  const students=getStudents();
+  return `
+    <div class="panel">
+      <h3>Student Directory</h3>
+      <p style="font-size:12px;color:var(--muted);margin-bottom:14px">Sample and locally entered demonstration records.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Admission No.</th><th>Student Name</th><th>Programme</th><th>Group</th></tr></thead>
+          <tbody>${students.map(s=>`<tr><td>${escapeHTML(s.id)}</td><td>${escapeHTML(s.name)}</td><td>${escapeHTML(s.programme)}</td><td>${escapeHTML(s.group)}</td></tr>`).join("")}</tbody>
+        </table>
+      </div>
+    </div>
+  `;
+}
+
+function addStudentPage(){
+  if(currentUser.role!=="Administrator")return "<div class='panel'>This section is for administrators.</div>";
+  return `
+    <div class="panel">
+      <h3>Register a Demonstration Student</h3>
+      <div class="notice">Do not enter real student information. These records are stored only in this browser for demonstration.</div>
+      <form onsubmit="addStudent(event)">
+        <div class="field"><label>STUDENT FULL NAME</label><input id="newName" required placeholder="Enter full name"></div>
+        <div class="form-grid">
+          <div class="field"><label>ADMISSION NUMBER</label><input id="newId" required placeholder="e.g. STU004"></div>
+          <div class="field"><label>PROGRAMME</label><select id="newProgramme"><option>Islamiyyah</option><option>Tahfiz</option></select></div>
+        </div>
+        <div class="field"><label>GROUP</label><input id="newGroup" required placeholder="e.g. Group A"></div>
+        <button class="btn" type="submit">REGISTER STUDENT</button>
+      </form>
+      <p id="studentMessage" style="font-size:12px;margin-top:12px"></p>
+    </div>
+  `;
+}
+
+function addStudent(event){
+  event.preventDefault();
+  const students=getStudents();
+  const id=document.getElementById("newId").value.trim();
+  if(students.some(s=>s.id.toLowerCase()===id.toLowerCase())){
+    document.getElementById("studentMessage").textContent="That admission number already exists.";
+    return;
+  }
+  students.push({
+    name:document.getElementById("newName").value.trim(),
+    id:id,
+    programme:document.getElementById("newProgramme").value,
+    group:document.getElementById("newGroup").value.trim()
+  });
+  saveStudents(students);
+  document.getElementById("studentMessage").textContent="Demonstration student registered successfully.";
+  event.target.reset();
+}
+
+function attendancePage(){
+  const students=getStudents();
+  const records=getAttendance();
+  const options=students.map(s=>`<option value="${escapeHTML(s.id)}">${escapeHTML(s.name)} (${escapeHTML(s.id)})</option>`).join("");
+  return `
+    <div class="panel">
+      <h3>Record Attendance</h3>
+      <div class="notice">Demonstration attendance records are stored in this browser only.</div>
+      <div class="field"><label>STUDENT</label><select id="attStudent">${options}</select></div>
+      <div class="field"><label>ATTENDANCE STATUS</label><select id="attStatus"><option>Present</option><option>Absent</option><option>Late</option></select></div>
+      <button class="btn" onclick="recordAttendance()">SAVE ATTENDANCE</button>
+    </div>
+    <div class="panel">
+      <h3>Recent Attendance</h3>
+      ${records.length?`<div class="table-wrap"><table><thead><tr><th>Student</th><th>Status</th><th>Date</th></tr></thead><tbody>${records.slice().reverse().map(r=>`<tr><td>${escapeHTML(r.student)}</td><td><span class="badge">${escapeHTML(r.status)}</span></td><td>${escapeHTML(r.date)}</td></tr>`).join("")}</tbody></table></div>`:"<p class='empty'>No attendance entries yet.</p>"}
+    </div>
+  `;
+}
+
+function recordAttendance(){
+  const id=document.getElementById("attStudent").value;
+  const student=getStudents().find(s=>s.id===id);
+  if(!student)return;
+  const records=getAttendance();
+  records.push({student:student.name+" ("+student.id+")",status:document.getElementById("attStatus").value,date:new Date().toLocaleDateString()});
+  saveAttendance(records);
+  openPage("attendance");
+}
+
+function announcementList(){
+  const announcements=getAnnouncements();
+  return `<div class="panel"><h3>School Announcements</h3>${announcements.map(a=>`<div class="announcement"><strong>${escapeHTML(a.title)}</strong><p>${escapeHTML(a.message)}</p></div>`).join("")}</div>`;
+}
+
+function announcementsPage(){
+  const canPost=currentUser.role==="Administrator";
+  return `
+    ${canPost?`
+    <div class="panel">
+      <h3>Publish an Announcement</h3>
+      <div class="field"><label>ANNOUNCEMENT TITLE</label><input id="announcementTitle" placeholder="Enter title"></div>
+      <div class="field"><label>MESSAGE</label><textarea id="announcementMessage" rows="3" placeholder="Write your announcement"></textarea></div>
+      <button class="btn" onclick="postAnnouncement()">PUBLISH ANNOUNCEMENT</button>
+      <p id="announcementMessageStatus" style="font-size:12px;margin-top:10px"></p>
+    </div>`:""}
+    ${announcementList()}
+  `;
+}
+
+function postAnnouncement(){
+  const title=document.getElementById("announcementTitle").value.trim();
+  const message=document.getElementById("announcementMessage").value.trim();
+  if(!title||!message){
+    document.getElementById("announcementMessageStatus").textContent="Please complete both fields.";
+    return;
+  }
+  const announcements=getAnnouncements();
+  announcements.unshift({title,message});
+  saveAnnouncements(announcements);
+  openPage("announcements");
+}
+
+function profilePage(){
+  return `
+    <div class="panel">
+      <h3>My Student Profile</h3>
+      <div class="contact-line"><strong>Full Name</strong>${escapeHTML(currentUser.name)}</div>
+      <div class="contact-line"><strong>Admission Number</strong>${escapeHTML(currentUser.admission)}</div>
+      <div class="contact-line"><strong>Programme</strong>${escapeHTML(currentUser.programme)}</div>
+      <div class="contact-line"><strong>Group</strong>${escapeHTML(currentUser.group)}</div>
+      <div class="contact-line"><strong>School</strong>Al-Maleehah Islamic Academy</div>
+    </div>
+  `;
+}
+
+function escapeHTML(value){
+  return String(value).replace(/[&<>"']/g,function(char){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char];
+  });
+}
+</script>
+</body>
+</html>
